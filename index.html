@@ -1,0 +1,932 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آزمون جامع پاتولوژی و آزمایش‌های تشخیصی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg-2: #0d1322;
+      --card: rgba(255, 255, 255, 0.065);
+      --card-2: rgba(255, 255, 255, 0.035);
+      --line: rgba(255, 255, 255, 0.12);
+      --gold: #e7c46a;
+      --gold-2: #b98b2f;
+      --text: #f6f1e7;
+      --muted: #aeb6c8;
+      --green: #39d98a;
+      --red: #ff6b6b;
+      --blue: #7cb7ff;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(231, 196, 106, 0.13), transparent 32%),
+        radial-gradient(circle at 85% 0%, rgba(124, 183, 255, 0.10), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(57, 217, 138, 0.08), transparent 36%),
+        linear-gradient(145deg, var(--bg), #05070d 45%, var(--bg-2));
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+      z-index: 0;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 280px; height: 280px; background: #e7c46a; top: -100px; right: -60px; }
+    .orb2 { width: 240px; height: 240px; background: #7cb7ff; bottom: 10%; left: -80px; animation-delay: -4s; }
+    .orb3 { width: 220px; height: 220px; background: #39d98a; top: 45%; right: -110px; animation-delay: -8s; }
+
+    @keyframes floatOrb {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(18px, -24px, 0) scale(1.08); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 26px 0 60px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: clamp(24px, 4vw, 46px);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.085), rgba(255,255,255,0.025)),
+        radial-gradient(circle at 12% 0%, rgba(231,196,106,0.20), transparent 34%);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px solid rgba(231,196,106,0.22);
+      top: -120px;
+      left: -80px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 18px var(--gold);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.55rem, 4vw, 2.65rem);
+      line-height: 1.35;
+      font-weight: 900;
+      background: linear-gradient(90deg, #fff9e9, var(--gold), #fff4cf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 2;
+      font-size: 0.96rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      display: block;
+      color: var(--gold);
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .progress-shell {
+      margin-top: 20px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-2), var(--gold), #fff1b8);
+      box-shadow: 0 0 22px rgba(231,196,106,0.5);
+      transition: width 0.45s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 22px 0 16px;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .reset-btn {
+      border: 1px solid rgba(231,196,106,0.45);
+      color: var(--gold);
+      background: linear-gradient(135deg, rgba(231,196,106,0.13), rgba(231,196,106,0.04));
+      padding: 11px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .reset-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(231,196,106,0.18);
+      box-shadow: 0 10px 30px rgba(231,196,106,0.12);
+    }
+
+    .quiz {
+      display: grid;
+      gap: 18px;
+    }
+
+    .question-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(18px, 3vw, 28px);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.075), rgba(255,255,255,0.025)),
+        var(--card-2);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.22);
+      backdrop-filter: blur(14px);
+      transition: 0.3s ease;
+      overflow: hidden;
+    }
+
+    .question-card::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 24px;
+      bottom: 24px;
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(var(--gold), transparent);
+      opacity: 0.75;
+    }
+
+    .question-card:hover {
+      border-color: rgba(231,196,106,0.28);
+      transform: translateY(-2px);
+    }
+
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .q-number {
+      flex: 0 0 auto;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #17120a;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff1b8, var(--gold), #c99735);
+      box-shadow: 0 8px 24px rgba(231,196,106,0.22);
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 2;
+      font-weight: 800;
+      color: #fffdf7;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border: 1px solid rgba(124,183,255,0.22);
+      border-radius: 999px;
+      color: #b9d6ff;
+      background: rgba(124,183,255,0.08);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 16px;
+      padding: 13px 14px;
+      background: rgba(255,255,255,0.035);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.22s ease;
+      font-size: 0.94rem;
+      line-height: 1.8;
+    }
+
+    .option:hover:not(:disabled) {
+      border-color: rgba(231,196,106,0.42);
+      background: rgba(231,196,106,0.08);
+      transform: translateX(-3px);
+    }
+
+    .option:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--gold);
+      background: rgba(231,196,106,0.09);
+      border: 1px solid rgba(231,196,106,0.22);
+      font-weight: 900;
+      font-size: 0.8rem;
+    }
+
+    .opt-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .option.correct {
+      border-color: rgba(57,217,138,0.55);
+      background: rgba(57,217,138,0.11);
+      box-shadow: inset 0 0 0 1px rgba(57,217,138,0.1);
+    }
+
+    .option.correct .opt-letter {
+      color: #062417;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .option.wrong {
+      border-color: rgba(255,107,107,0.55);
+      background: rgba(255,107,107,0.10);
+    }
+
+    .option.wrong .opt-letter {
+      color: #2a0808;
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .option.muted {
+      opacity: 0.55;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 16px;
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: rgba(0,0,0,0.16);
+      line-height: 2;
+      color: #e9e2d4;
+      font-size: 0.9rem;
+    }
+
+    .explanation.show {
+      display: block;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-line {
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .result-line.ok { color: var(--green); }
+    .result-line.bad { color: var(--red); }
+
+    .correct-line {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(231,196,106,0.08);
+      border: 1px solid rgba(231,196,106,0.16);
+      color: #ffe8a9;
+      margin-bottom: 8px;
+    }
+
+    .explanation p {
+      margin: 0;
+      color: #d9d2c3;
+    }
+
+    .finish {
+      margin-top: 22px;
+      border: 1px solid rgba(57,217,138,0.28);
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(57,217,138,0.10), rgba(231,196,106,0.06));
+      box-shadow: var(--shadow);
+    }
+
+    .finish.hidden { display: none; }
+
+    .finish h2 {
+      margin: 0 0 8px;
+      color: #fff7dc;
+      font-size: 1.35rem;
+    }
+
+    .finish p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .finish strong {
+      color: var(--gold);
+    }
+
+    footer {
+      text-align: center;
+      color: #778096;
+      font-size: 0.78rem;
+      padding-top: 26px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 18px, 1120px); padding-top: 14px; }
+      .hero { border-radius: 24px; }
+      .stats { grid-template-columns: 1fr; }
+      .q-head { gap: 10px; }
+      .q-number { width: 36px; height: 36px; border-radius: 12px; }
+      .option { padding: 12px; }
+      .toolbar { align-items: stretch; }
+      .reset-btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">آزمون تعاملی</div>
+      <h1>آزمون جامع پاتولوژی و آزمایش‌های تشخیصی</h1>
+      <p>
+        این آزمون بر پایه سؤالات فایل PDF و نکات تکمیلی شما طراحی شده است. پس از انتخاب هر گزینه، پاسخ صحیح، وضعیت پاسخ و تحلیل آن نمایش داده می‌شود. سؤالات ناقص با محتوای آموزشی متناسب تکمیل شده‌اند.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">تعداد سؤال</span>
+          <span class="stat-value" id="total">۰</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">پاسخ‌داده‌شده</span>
+          <span class="stat-value" id="answered">۰</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">امتیاز</span>
+          <span class="stat-value" id="score">۰</span>
+        </div>
+      </div>
+
+      <div class="progress-shell" aria-hidden="true">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <button class="reset-btn" id="resetBtn" type="button">شروع دوباره</button>
+      <div class="status" id="statusText">آماده شروع</div>
+    </div>
+
+    <main class="quiz" id="quiz"></main>
+
+    <section class="finish hidden" id="finish">
+      <h2>آزمون کامل شد 🎉</h2>
+      <p>
+        امتیاز نهایی شما: <strong id="finishScore">۰</strong> از <strong id="finishTotal">۰</strong>
+      </p>
+    </section>
+
+    <footer>
+      ساخته‌شده برای مرور سریع و تعاملی مباحث پاتولوژی، پوست، استخوان، غدد و آزمایش‌های تشخیصی
+    </footer>
+  </div>
+
+  <script>
+    const letters = ["الف", "ب", "ج", "د"];
+
+    const questions = [
+      {
+        q: "در مرکز تصویر زیر کدام سلول دیده می‌شود؟",
+        opts: ["Rhabdoblast", "Fibroblast", "Lipoblast", "Osteoblast"],
+        correct: 2,
+        tag: "پاتولوژی بافت نرم -- تصویری",
+        explain: "سلول مرکزی با سیتوپلاسم واکوئوله و چندحفره‌ای و هسته مرکزی، نمای مشخص لیپوبلاست است. لیپوبلاست در تومورهای با تمایز چربی و ضایعات لیپوماتوز دیده می‌شود. رابدوبلاست به تمایز عضلانی، فیبروبلاست به بافت فیبرو و استئوبلاست به استخوان اشاره دارد."
+      },
+      {
+        q: "با توجه به نمای ماکروسکوپی و میکروسکوپی تومور زیر، کدام تشخیص مطرح است؟",
+        opts: ["Fibrosarcoma", "Chondrosarcoma", "Glioblastoma"],
+        correct: 0,
+        tag: "تومور بافت نرم -- تصویری",
+        explain: "توده بزرگ و گوشتی در ساعد همراه با سلول‌های دوکی و پلئومورفیک در هیستولوژی، به نفع فیبروسارکوم است. گلیوبلاستوما تومور سیستم عصبی مرکزی است و کندروسارکوم نمای غضروفی دارد."
+      },
+      {
+        q: "با توجه به نمای ماکروسکوپی و میکروسکوپی ضایعه استخوانی، کدام آزمایش برای بیمار درخواست می‌شود؟",
+        opts: ["Bone scan", "T3/T4/TSH", "Ca/P/PTH", "Rheumatoid factor"],
+        correct: 2,
+        tag: "استخوان و متابولیسم -- تصویری",
+        explain: "نمای ضایعه با سلول‌های ژانت و تغییرات فیبرواستخوانی می‌تواند مطرح‌کننده تومور براون در هیپرپاراتیروئیدیسم باشد. بنابراین بررسی کلسیم، فسفر و PTH کمک‌کننده است. Bone scan برای متاستاز/ضایعات متعدد، تست‌های تیروئید برای اختلال تیروئید و RF برای روماتوئید آرتریت کاربرد دارند."
+      },
+      {
+        q: "با توجه به تصاویر زیر در تومور عمقی ران، کدام تشخیص مطرح است؟",
+        opts: ["Fibrosarcoma", "Malignant Fibrous Histiocytoma"],
+        correct: 1,
+        tag: "تومور بافت نرم -- تصویری",
+        explain: "توده عمقی و بزرگ ران با الگوی هیستولوژیک استوری‌فرم و سلول‌های پلئومورفیک/ژانت، بیشتر به نفع malignant fibrous histiocytoma یا سارکوم پلئومورفیک تمایزنیافته است. فیبروسارکوم معمولاً الگوی دوکی یکنواخت‌تر و هرباری دارد."
+      },
+      {
+        q: "Erlenmeyer flask deformity در کدام‌یک از بیماری‌های زیر دیده می‌شود؟",
+        opts: ["Osteopetrosis", "Osteoporosis", "Osteitis deformans", "Renal Osteodystrophy"],
+        correct: 0,
+        tag: "پاتولوژی استخوان",
+        explain: "دفورمیتی Erlenmeyer flask به علت اتساع متافیز و عدم مدل‌سازی مناسب استخوان در استئوپتروز دیده می‌شود. استئوپوروز کاهش توده استخوانی، استئیت دفورمانس تغییرات پاژه‌ای و رنال استئوددیستروفی اختلال متابولیک استخوان در نارسایی کلیه است."
+      },
+      {
+        q: "Creeping substitution از مشخصات کدام‌یک از بیماری‌های زیر است؟",
+        opts: ["Osteonecrosis", "March fracture", "Pott's disease", "Degenerative Joint Disease"],
+        correct: 0,
+        tag: "استخوان",
+        explain: "Creeping substitution فرایند ترمیم و جایگزینی استخوان نکروزه با استخوان زنده است و در استئونکروز/نکروز آواسکولار دیده می‌شود. مارش فراکچر شکستگی استرسی، بیماری پات سل ستون فقرات و DJD تغییرات دژنراتیو مفصل است."
+      },
+      {
+        q: "کدام اینترلوکین از فیبروبلاست‌ها و ماکروفاژهای مغز استخوان تولید می‌شود و باعث تکثیر پلاسماسل‌های میلومایی می‌شود؟",
+        opts: ["اینترلوکین ۱۳", "اینترلوکین ۶", "TNF-a", "TGF-B"],
+        correct: 1,
+        tag: "هماتولوژی",
+        explain: "IL-6 یک سایتوکاین کلیدی در پاتوژنز مولتیپل میلوم است که از استرومای مغز استخوان، فیبروبلاست‌ها و ماکروفاژها ترشح می‌شود و رشد و بقای پلاسماسل‌های میلومایی را تحریک می‌کند. IL-6 همچنین با CRP بالا ارتباط دارد."
+      },
+      {
+        q: "کدام‌یک از پاتوژنز بیماری‌های زیر نادرست است؟",
+        opts: [
+          "Abnormal matrix: Osteogenesis imperfecta",
+          "Defect in metabolic pathway: Osteopetrosis",
+          "Abnormal mineralization: Hyperparathyroidism",
+          "Decreased bone mass: Renal Osteodystrophy"
+        ],
+        correct: 2,
+        tag: "استخوان",
+        explain: "هیپرپاراتیروئیدیسم در درجه اول باعث افزایش تحلیل استخوان و استئیت فیبروزا کیستیکا می‌شود؛ اختلال اولیه معدنی‌شدن بیشتر مشخصه راشیتیسم/استئومالاسی است. بنابراین نسبت دادن «Abnormal mineralization» به هیپرپاراتیروئیدیسم نادرست‌ترین گزینه است. البته استئوپتروز نیز نقص عملکرد استئوکلاست است، اما در دسته‌بندی‌های آموزشی گاهی به عنوان نقص مسیر متابولیک استئوکلاست مطرح می‌شود."
+      },
+      {
+        q: "ضایعه قهوه‌ای‌رنگ تنه در آقای ۶۰ ساله با هیپرکراتوز، پاپیلوماتوز، آکانتوز و شبه‌کیست کراتینی و بدون آثار بدخیمی؛ کدام تشخیص مطرح است؟",
+        opts: ["Malignant Melanoma", "Condyloma Accuminata", "Seborrheic Keratosis", "Compound Nevus"],
+        correct: 2,
+        tag: "پوست",
+        explain: "هیپرکراتوز، پاپیلوماتوز، آکانتوز و شبه‌کیست‌های کراتینی بدون بدخیمی، نمای کلاسیک کراتوز سبوره‌ایک است. ملانوم بدخیم آتیپی و تهاجم دارد، کندیلوما آکومیناتا ضایعه ویروسی تناسلی و نووس مرکب nests در درم و اپیدرم دارد."
+      },
+      {
+        q: "با انجام میکروسکوپ فلورسنت روی بیوپسی پوست، رسوب آنتی‌بادی به‌صورت نواری روی غشای پایه در کدام شرایط دیده می‌شود؟",
+        opts: ["Bullous Pemphigoid", "Pemphigus vulgaris", "Herpes Simplex", "SLE"],
+        correct: 0,
+        tag: "پوست",
+        explain: "در بولوس پمفیگوئید، رسوب خطی IgG و C3 در ناحیه غشای پایه دیده می‌شود. پمفیگوس ولگاریس الگوی شبکه‌ای در فضای بین‌سلولی اپیدرم، هرپس تغییرات ویروسی و SLE الگوی گرانولار در BMZ یا باندهای دیگر دارد."
+      },
+      {
+        q: "نمای میکروسکوپی ضایعه تاولی به‌صورت Suprabasal cleft and acantholytic blister در کدام شرایط دیده می‌شود؟",
+        opts: ["SLE", "Pemphigus vulgaris", "Herpes Simplex", "Bullous Pemphigoid"],
+        correct: 1,
+        tag: "پوست",
+        explain: "پمفیگوس ولگاریس با آکانتولیز و جداشدگی سوپرابازال و سلول‌های قاعده‌ای به شکل tombstone مشخص می‌شود. بولوس پمفیگوئید ساب‌اپیدرمال، هرپس تغییرات ویروسی و SLE تغییرات ایمونولوژیک متفاوت دارد."
+      },
+      {
+        q: "آبسه مونرو در کدام شرایط دیده می‌شود؟",
+        opts: ["Lichen Planus", "Erythema Multiforme", "Psoriasis", "Eczema"],
+        correct: 2,
+        tag: "پوست",
+        explain: "میکروآبسه مونرو مجموعه‌ای از نوتروفیل‌ها در استراتوم کورنئوم است و در پسوریازیس دیده می‌شود. لیکن پلانوس ارتشاح لنفوسیتی نواری، اریتم مولتی‌فرم تغییرات متفاوت و اگزما اسپونژیوز دارد."
+      },
+      {
+        q: "آقای ۵۰ ساله بدون علائم با اسید اوریک بالا در کدام مرحله از بیماری نقرس قرار می‌گیرد؟",
+        opts: ["Chronic gout", "Acute gout", "Asymptomatic", "Internal gout"],
+        correct: 2,
+        tag: "روماتولوژی",
+        explain: "وجود هیپراوریسمی بدون حملات آرتریت یا توفوس، مرحله asymptomatic hyperuricemia است. نقرس حاد با حملات التهاب مفصل و نقرس مزمن با توفوس و آسیب مفصلی مشخص می‌شود."
+      },
+      {
+        q: "شایع‌ترین ارگانیسم ایجادکننده استئومیلیت در نوزادان کدام است؟",
+        opts: ["Group A streptococci", "Staphylococcus", "Salmonella", "Escherichia"],
+        correct: 1,
+        tag: "استخوان و عفونت",
+        explain: "استافیلوکوکوس اورئوس شایع‌ترین علت استئومیلیت در بسیاری از گروه‌های سنی از جمله نوزادان است. در نوزادان گروه B استرپتوکوک و باسیل‌های گرم منفی نیز اهمیت دارند، اما در گزینه‌ها استافیلوکوک پاسخ مناسب است. سالمونلا در کم‌خونی داسی‌شکل شایع‌تر است."
+      },
+      {
+        q: "شایع‌ترین محل کدام‌یک از تومورهای زیر در phalanges است؟",
+        opts: ["Osteoblastoma", "Chondroblastoma", "Chondroma", "Osteochondroma"],
+        correct: 2,
+        tag: "تومور استخوان",
+        explain: "انکندروم/کندروما شایع‌ترین تومور اولیه استخوانی در فالانژهای دست و پا است. استئوبلاستوما بیشتر ستون فقرات، کندروبلاستوما اپی‌فیز استخوان‌های بلند و استئوکندروما متافیز استخوان‌های بلند را درگیر می‌کند."
+      },
+      {
+        q: "در آقای ۳۵ ساله با توده استخوانی و نمای میکروسکوپی سلول‌های ژانت چند‌هسته‌ای در زمینه استرومای تک‌هسته‌ای، کدام تشخیص مطرح است؟",
+        opts: ["Giant cell tumor", "Osteosarcoma", "Chondrosarcoma", "Ewing sarcoma"],
+        correct: 0,
+        tag: "تکمیل‌شده -- تومور استخوان",
+        explain: "این سؤال در فایل اصلی ناقص بود و با نمای کلاسیک تومور ژانت‌سل استخوانی تکمیل شده است. تومور ژانت‌سل معمولاً در بالغین جوان ۲۰ تا ۴۰ ساله و در اپی‌فیز استخوان‌های بلند رخ می‌دهد. استئوسارکوم، کندروسارکوم و یوینگ سارکوم نمای هیستولوژیک و سنی متفاوتی دارند."
+      },
+      {
+        q: "ضایعه جلدی که در بیماری Systemic Sclerosis می‌تواند یافت شود، شبیه کدام یافته زیر است؟",
+        opts: ["Morphea", "Lichen Planus", "Eczema", "SLE"],
+        correct: 0,
+        tag: "پوست",
+        explain: "درگیری پوستی اسکلروز سیستمیک از نظر آسیب‌شناسی شبیه مورفه‌آ است؛ هر دو با ضخیم‌شدن کلاژن درم و آتروفی ضمائم پوستی مشخص می‌شوند. مورفه‌آ فرم موضعی اسکلرودرماست."
+      },
+      {
+        q: "دستجات ملانوسیتی خال که فقط در ناحیه Dermoepidermal junction دیده می‌شود، کدام است؟",
+        opts: ["Junctional", "Compound", "Intradermal", "تمام موارد"],
+        correct: 0,
+        tag: "پوست",
+        explain: "در نووس ژانکشنال، nests ملانوسیتی فقط در محل اتصال درم و اپیدرم قرار دارند. نووس مرکب هم در ژانکشن و هم در درم nests دارد و نووس اینترادرمال فقط در درم است."
+      },
+      {
+        q: "کدام انواع HPV در ضایعات غیر ناحیه تناسلی شایع‌تر است؟",
+        opts: ["۱۸", "۱۶", "۶", "همه موارد"],
+        correct: 2,
+        tag: "پوست و ویروس",
+        explain: "در بین گزینه‌ها، HPV نوع ۶ از انواع کم‌خطر و مرتبط با ضایعات خوش‌خیم است. انواع ۱۶ و ۱۸ بیشتر با ضایعات پرخطر تناسلی و بدخیمی مرتبط‌اند. البته زگیل‌های پوستی غیرتناسلی معمولاً با انواع ۱ تا ۴ نیز دیده می‌شوند."
+      },
+      {
+        q: "پسر بچه ۵ ساله با تب، لکوسیتوز و توده استخوان فمور؛ موتاسیون t(11;22) دیده شده است. کدام رنگ‌آمیزی برای تشخیص نوع تومور کمک بیشتری می‌کند؟",
+        opts: ["Hematoxylin & Eosin", "PAS", "Alcian Blue", "Congo Red"],
+        correct: 1,
+        tag: "تومور استخوان",
+        explain: "t(11;22)(q24;q12) در سارکوم یوینگ کلاسیک است. سلول‌های یوینگ حاوی گلیکوژن فراوان هستند و با PAS مثبت می‌شوند. Alcian Blue برای غضروف و Congo Red برای آمیلوئید کاربرد دارد."
+      },
+      {
+        q: "کودکی با شکستگی‌های متعدد استخوان، کاهش شنوایی و ناهنجاری‌های دندان و سابقه مشابه در برادر بزرگ‌تر مراجعه کرده است. محتمل‌ترین نقص در کدام تیپ کلاژن دیده می‌شود؟",
+        opts: ["تیپ ۳", "تیپ ۴", "تیپ ۱", "تیپ ۲"],
+        correct: 2,
+        tag: "استخوان و ژنتیک",
+        explain: "این تصویر بالینی به نفع استئوژنز ایمپرفکتا است که اغلب به علت نقص در کلاژن تیپ I رخ می‌دهد. شکستگی‌های مکرر، اسکلرای آبی، کاهش شنوایی و دندان‌های ناهنجار از تظاهرات آن است."
+      },
+      {
+        q: "حساس‌ترین تست تشخیصی فئوکروسایتوما کدام است؟",
+        opts: [
+          "اندازه‌گیری متانفرین پلاسما",
+          "اندازه‌گیری کاتکول‌آمین ادرار ۲۴ ساعته",
+          "CT آدرنال",
+          "تست تحمل گلوکز"
+        ],
+        correct: 0,
+        tag: "غدد -- تکمیل‌شده",
+        explain: "اندازه‌گیری متانفرین آزاد پلاسما از حساس‌ترین تست‌های بیوشیمیایی برای فئوکروسایتوما است. تصویربرداری برای تعیین محل پس از اثبات بیوشیمیایی انجام می‌شود."
+      },
+      {
+        q: "فردی با T3 و T4 نرمال و TSH افزایش‌یافته دارد. تشخیص چیست؟",
+        opts: ["هیپوتیروئیدی اولیه", "هیپوتیروئیدی ساب‌کلینیکال", "هیپوتیروئیدی ثانویه", "پرکاری تیروئید"],
+        correct: 1,
+        tag: "غدد -- تکمیل‌شده",
+        explain: "افزایش TSH همراه با هورمون‌های تیروئید محیطی نرمال، تعریف هیپوتیروئیدی ساب‌کلینیکال است. در هیپوتیروئیدی اولیه معمولاً T3/T4 پایین و TSH بالا است."
+      },
+      {
+        q: "در فردی با T3 و T4 افزایش‌یافته و TSH نرمال، بر اساس نکته آزمون کدام اقدام توصیه می‌شود؟",
+        opts: ["بیوپسی تیروئید", "آزمون تحمل انسولین", "اندازه‌گیری متانفرین", "اسکن استخوان"],
+        correct: 0,
+        tag: "غدد -- تکمیل‌شده",
+        explain: "طبق نکته ارائه‌شده، پاسخ موردنظر «بیوپسی تیروئید» است. در عملکرد بالینی واقعی ابتدا تکرار آزمایش، بررسی FT3/FT4، آنتی‌بادی‌ها و ارزیابی بالینی لازم است؛ اما این سؤال بر اساس کلید نکته شما طراحی شده است."
+      },
+      {
+        q: "بهترین تست تشخیصی کمبود هورمون رشد کدام است؟",
+        opts: ["تست تحمل انسولین", "IGF-1", "GH ناشتا", "MRI هیپوفیز"],
+        correct: 0,
+        tag: "غدد -- تکمیل‌شده",
+        explain: "تست تحمل انسولین (ITT) از تست‌های تحریکی استاندارد و معتبر برای ارزیابی کمبود هورمون رشد است. IGF-1 برای غربالگری و MRI برای بررسی آناتومیک هیپوفیز کاربرد دارد."
+      },
+      {
+        q: "بیمار با سردرد، دوربینی و ترشح شیر مراجعه کرده، اما پرولاکتین سرم نرمال گزارش شده است. مناسب‌ترین اقدام بعدی چیست؟",
+        opts: [
+          "رقیق‌سازی نمونه و تکرار تست",
+          "شروع فوری کابرگولین",
+          "CT بدون تکرار آزمایش",
+          "اندازه‌گیری TSH فقط"
+        ],
+        correct: 0,
+        tag: "غدد -- تکمیل‌شده",
+        explain: "در ماکروآدنوم پرولاکتین‌ساز ممکن است به دلیل hook effect پرولاکتین به‌صورت کاذب نرمال گزارش شود. رقیق‌سازی نمونه و تکرار تست می‌تواند مقدار واقعی را آشکار کند."
+      },
+      {
+        q: "کست‌های استرسی کدام‌اند؟",
+        opts: [
+          "هیالین و گرانولر",
+          "RBC و WBC",
+          "اپیتلیال و چربی",
+          "مومی و پهن"
+        ],
+        correct: 0,
+        tag: "ادراری -- تکمیل‌شده",
+        explain: "کست‌های هیالین و گرانولر می‌توانند در شرایط استرس، تب، ورزش شدید و دهیدراتاسیون دیده شوند. کست‌های RBC به گلومرولونفریت، WBC به التهاب و کست‌های مومی به بیماری مزمن کلیه اشاره دارند."
+      },
+      {
+        q: "پس از تعداد و غلظت اسپرم، دومین عامل مؤثر در باروری مردان کدام است؟",
+        opts: ["حجم نمونه", "تعداد و غلظت اسپرم‌ها", "تحرک اسپرم‌ها", "نرمال بودن مورفولوژی"],
+        correct: 2,
+        tag: "باروری -- تکمیل‌شده",
+        explain: "در ارزیابی مایع منی، پس از تعداد/غلظت اسپرم، تحرک اسپرم‌ها از مهم‌ترین پیش‌بینی‌کننده‌های باروری است. مورفولوژی نیز اهمیت دارد اما معمولاً پس از این دو عامل قرار می‌گیرد."
+      },
+      {
+        q: "شایع‌ترین علت ناباروری در مردان کدام است؟",
+        opts: ["ایدیوپاتیک", "واریکوسل", "عفونت", "انسداد"],
+        correct: 0,
+        tag: "باروری -- تکمیل‌شده",
+        explain: "بر اساس نکته ارائه‌شده، شایع‌ترین علت ناباروری مردان ایدیوپاتیک است. واریکوسل شایع‌ترین علت قابل‌درمان است، اما نه شایع‌ترین علت کلی."
+      },
+      {
+        q: "آنتی‌بادی علیه کروماتین و هیستون و گاهاً DNA در تشخیص لوپوس، کدام الگوی ANA را ایجاد می‌کند؟",
+        opts: ["هموژن", "اسپکلد", "هسته‌ای", "سیتوپلاسمی"],
+        correct: 0,
+        tag: "ایمونولوژی -- تکمیل‌شده",
+        explain: "آنتی‌بادی علیه کروماتین، هیستون و DNA معمولاً الگوی هموژن ANA می‌دهد. الگوی اسپکلد بیشتر با آنتی‌بادی‌های ضد Sm و RNP مرتبط است."
+      },
+      {
+        q: "تشخیص قارچ‌ها با کدام رنگ‌آمیزی انجام می‌شود؟",
+        opts: ["PAS", "Congo Red", "Alcian Blue", "H&E"],
+        correct: 0,
+        tag: "قارچ -- تکمیل‌شده",
+        explain: "رنگ‌آمیزی Periodic Acid-Schiff یا PAS برای شناسایی دیواره قارچ‌ها کاربرد دارد. Congo Red برای آمیلوئید و Alcian Blue برای موکوس/غضروف استفاده می‌شود."
+      },
+      {
+        q: "اولین فاکتوری که در سکته قلبی بالا می‌رود کدام است؟",
+        opts: ["میوگلوبین", "تروپونین", "CK-MB", "LDH"],
+        correct: 0,
+        tag: "بیومارکر -- تکمیل‌شده",
+        explain: "میوگلوبین زودترین بیومارکر افزایش‌یافته در انفارکتوس میوکارد است، اما اختصاصیت پایینی دارد. تروپونین اختصاصی‌تر است و CK-MB و LDH دیرتر بالا می‌روند."
+      },
+      {
+        q: "آزمایش سولفوسالیسیلیک اسید در ادرار برای تشخیص کدام ماده است؟",
+        opts: ["پروتئین", "گلوکز", "کتون", "خون"],
+        correct: 0,
+        tag: "ادراری -- تکمیل‌شده",
+        explain: "سولفوسالیسیلیک اسید پروتئین ادرار را رسوب می‌دهد و برای تشخیص پروتئینوری کاربرد دارد. گلوکز با روش‌های آنزیمی، کتون با نیتروپروساید و خون با بنزیدین/هموگلوبین‌استریپ بررسی می‌شود."
+      },
+      {
+        q: "در انتخاب عضو پیوندی، مهم‌ترین سیستم‌های آنتی‌ژنی برای سازگاری کدام‌اند؟",
+        opts: ["ABO و HLA", "Rh و ABO", "HLA و Rh", "فقط ABO"],
+        correct: 0,
+        tag: "پیوند -- تکمیل‌شده",
+        explain: "در پیوند اعضا، سازگاری ABO و تطابق HLA از مهم‌ترین عوامل جلوگیری از رد پیوند هستند. Rh اهمیت کمتری نسبت به ABO و HLA دارد."
+      }
+    ];
+
+    const quizEl = document.getElementById("quiz");
+    const progressBar = document.getElementById("progressBar");
+    const scoreEl = document.getElementById("score");
+    const answeredEl = document.getElementById("answered");
+    const totalEl = document.getElementById("total");
+    const statusText = document.getElementById("statusText");
+    const finishEl = document.getElementById("finish");
+    const finishScoreEl = document.getElementById("finishScore");
+    const finishTotalEl = document.getElementById("finishTotal");
+
+    let score = 0;
+    let answeredSet = new Set();
+
+    function toFa(n) {
+      return String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function renderQuestions() {
+      quizEl.innerHTML = "";
+      score = 0;
+      answeredSet = new Set();
+
+      questions.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.dataset.index = index;
+
+        const tagHtml = item.tag ? `<span class="tag">${item.tag}</span>` : "";
+
+        card.innerHTML = `
+          <div class="q-head">
+            <span class="q-number">${toFa(index + 1)}</span>
+            <div>
+              <h2 class="q-title">${item.q}</h2>
+              ${tagHtml}
+            </div>
+          </div>
+          <div class="options" role="list"></div>
+          <div class="explanation" aria-live="polite"></div>
+        `;
+
+        const optionsEl = card.querySelector(".options");
+
+        item.opts.forEach((opt, optIndex) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option";
+          btn.dataset.option = optIndex;
+          btn.innerHTML = `
+            <span class="opt-letter">${letters[optIndex]}</span>
+            <span class="opt-text">${opt}</span>
+          `;
+          btn.addEventListener("click", () => handleAnswer(card, index, optIndex));
+          optionsEl.appendChild(btn);
+        });
+
+        quizEl.appendChild(card);
+      });
+
+      totalEl.textContent = toFa(questions.length);
+      finishTotalEl.textContent = toFa(questions.length);
+      updateStats();
+    }
+
+    function handleAnswer(card, qIndex, selectedIndex) {
+      if (card.classList.contains("answered")) return;
+
+      const item = questions[qIndex];
+      const options = Array.from(card.querySelectorAll(".option"));
+
+      card.classList.add("answered");
+      answeredSet.add(qIndex);
+
+      const isCorrect = selectedIndex === item.correct;
+
+      if (isCorrect) score += 1;
+
+      options.forEach((btn, idx) => {
+        btn.disabled = true;
+
+        if (idx === item.correct) {
+          btn.classList.add("correct");
+        }
+
+        if (idx === selectedIndex && idx !== item.correct) {
+          btn.classList.add("wrong");
+        }
+
+        if (idx !== item.correct && idx !== selectedIndex) {
+          btn.classList.add("muted");
+        }
+      });
+
+      const explanationEl = card.querySelector(".explanation");
+
+      explanationEl.innerHTML = `
+        <div class="result-line ${isCorrect ? "ok" : "bad"}">
+          ${isCorrect ? "✅ پاسخ درست" : "❌ پاسخ نادرست"}
+        </div>
+        <div class="correct-line">
+          گزینه صحیح: <strong>${letters[item.correct]}) ${item.opts[item.correct]}</strong>
+        </div>
+        <p>${item.explain}</p>
+      `;
+
+      explanationEl.classList.add("show");
+      updateStats();
+    }
+
+    function updateStats() {
+      const answeredCount = answeredSet.size;
+
+      scoreEl.textContent = toFa(score);
+      answeredEl.textContent = toFa(answeredCount);
+      progressBar.style.width = `${(answeredCount / questions.length) * 100}%`;
+
+      if (answeredCount === questions.length) {
+        statusText.textContent = "آزمون کامل شد؛ می‌توانید پاسخ‌ها و تحلیل‌ها را مرور کنید.";
+        finishEl.classList.remove("hidden");
+        finishScoreEl.textContent = toFa(score);
+      } else {
+        statusText.textContent = `پاسخ‌داده‌شده: ${toFa(answeredCount)} از ${toFa(questions.length)}`;
+        finishEl.classList.add("hidden");
+      }
+    }
+
+    function resetQuiz() {
+      finishEl.classList.add("hidden");
+      progressBar.style.width = "0%";
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", resetQuiz);
+
+    renderQuestions();
+  </script>
+</body>
+</html>
